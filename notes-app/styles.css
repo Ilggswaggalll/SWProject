@@ -1,0 +1,531 @@
+/* styles.css — тёмный квадратный стиль (brutalist/minimal) */
+
+:root {
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-hover: #1f1f1f;
+    --text: #e5e5e5;
+    --text-muted: #8a8a8a;
+    --border: #2a2a2a;
+    --radius: 0px;
+    --radius-sm: 0px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+    border-left: 4px solid var(--primary);
+    padding-left: 1rem;
+    display: inline-block;
+}
+
+/* Навигация */
+.tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    width: 100%;
+}
+
+.tabs.is-center {
+    justify-content: center;
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.tab:last-child {
+    border-right: none;
+}
+
+.tab:hover {
+    background: var(--surface-hover);
+    color: var(--primary);
+}
+
+.tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.badge {
+    font-size: 0.7rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 0.2rem 0.6rem;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+    border: 1px solid var(--border);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Форма */
+.todo-form {
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.input-group:focus-within {
+    border-color: var(--primary);
+}
+
+#todo-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+}
+
+#todo-input::placeholder {
+    color: var(--text-muted);
+}
+
+#add-btn {
+    background: var(--primary);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+#add-btn:hover {
+    background: var(--primary-hover);
+}
+
+/* Фильтры */
+.filters {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    border: 1px solid var(--border);
+    width: fit-content;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    border-right: 1px solid var(--border);
+}
+
+.filter-btn:last-child {
+    border-right: none;
+}
+
+.filter-btn:hover {
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.clear-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    transition: all 0.15s;
+}
+
+.clear-btn:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* Список задач */
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.todo-item {
+    background: var(--surface);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.15s;
+    animation: fadeIn 0.15s ease;
+    border: 1px solid var(--border);
+}
+
+.todo-item:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--success);
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 0.95rem;
+    word-break: break-word;
+    transition: all 0.15s;
+}
+
+.todo-text.completed {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--danger);
+    padding: 0.2rem 0.6rem;
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-style: italic;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* Футер */
+.footer-note {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Анимация */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптив */
+@media (max-width: 500px) {
+    body {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .input-group {
+        gap: 0.5rem;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+        border-right: 1px solid var(--border);
+    }
+
+    .todo-item {
+        padding: 0.7rem;
+    }
+}
+
+
+
+/* about-страница */
+.about-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+}
+
+.about-card h2 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.about-card p {
+    margin: 0.75rem 0;
+    color: var(--text);
+}
+
+.about-card ul {
+    margin: 0.5rem 0 1rem 1.5rem;
+    color: var(--text-muted);
+}
+
+.about-card li {
+    margin: 0.25rem 0;
+}
+
+.about-card hr {
+    margin: 1rem 0;
+    border-color: var(--border);
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* todo-container (чтобы не было конфликта с about) */
+.todo-container {
+    width: 100%;
+}
+
+/* Подвал */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Кнопки в футере */
+.button {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.button.success {
+    background: var(--success);
+    color: white;
+}
+
+.button.success:hover {
+    background: #16a34a;
+    transform: translateY(-1px);
+}
+
+.button.error {
+    background: var(--danger);
+    color: white;
+}
+
+.button.error:hover {
+    background: var(--danger-hover);
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+/* Контейнер для инпутов в форме напоминания */
+#reminder-form .input-group {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* Поле для текста напоминания */
+#reminder-text {
+    flex: 2;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+}
+
+#reminder-text::placeholder {
+    color: var(--text-muted);
+}
+
+/* Поле для даты и времени */
+#reminder-time {
+    flex: 1;
+    background: var(--surface);
+    border: none;
+    border-left: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    outline: none;
+    font-family: monospace;
+    cursor: pointer;
+}
+
+/* Календарь при клике */
+#reminder-time::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+/* Кнопка добавления с напоминанием */
+#reminder-btn {
+    background: var(--success);
+    border: none;
+    padding: 0.8rem 1.2rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#reminder-btn:hover {
+    background: #16a34a;
+}
+
+/* Бейдж напоминания в списке задач (уже есть, но проверь) */
+.reminder-badge {
+    display: inline-block;
+    margin-left: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.65rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 500px) {
+    #reminder-form .input-group {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    #reminder-time {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .reminder-badge {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.25rem;
+        width: fit-content;
+    }
+}
